@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}
+<nav>{{brand()}}<div><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#contact">Contact</a></div>
+<span><a class="adm" href="/admin/login">Admin Login</a> <a class="btn2" href="/login">Student Login</a> <a class="btn1" href="/signup">Get Started</a></span></nav>
+<header id="home" class="hero"><div><p class="badge1">Smart campus management</p><h1>Your Campus.<br>Your Voice.<br>Our Responsibility.</h1>
+<p>Report campus facility issues, track your complaints, and help create a better learning environment. CampusCare makes university maintenance simple, transparent, and efficient.</p>
+<a class="btn1" href="{{url_for('submit')}}">Submit a Complaint</a> <a class="btn2" href="#features">Explore Features</a>
+<ul><li>Easy Complaint Reporting</li><li>Real-Time Status Tracking</li><li>Transparent Resolution Process</li></ul></div>
+<div class="window"><div class="bar"><s></s><s></s><s></s><span>Live campus overview</span></div><div class="inside">
+{% set top = [stats.Total,1]|max %}
+<div class="tiles"><p><b>{{stats.Total}}</b>Total Complaints</p><p><b>{{stats.Resolved}}</b>Resolved</p><p><b>{{stats.Pending}}</b>Pending</p></div>
+<div class="graph" aria-hidden="true">{% for s in STATUSES %}<i style="height:{{ [stats[s]*100//top, 6]|max }}%"></i>{% endfor %}</div>
+<h6>Complaint Status</h6>{% for s in STATUSES %}<div class="line"><span class="st {{s|replace(' ','')}}">{{s}}</span><strong>{{stats[s]}}</strong></div>{% endfor %}</div></div></header>
+<section class="cards three">{% for i,t,d in [('pencil-square','Simple Reporting','Describe a problem in under a minute.'),('eye','Transparent Tracking','See where every complaint stands.'),('lightning-charge','Faster Resolution','Issues reach the right desk sooner.')] %}<article><i class="bi bi-{{i}}"></i><h5>{{t}}</h5><p>{{d}}</p></article>{% endfor %}</section>
+<section id="features"><h2>Everything You Need for a Better Campus</h2><div class="cards">{% for i,t,d in [('send','Easy Complaint Submission','Pick a category and location, then explain the issue.'),('geo-alt','Track Complaint Progress','Follow each report with its own ID.'),('chat-left-text','Transparent Status Updates','Read the administrator’s response.'),('tools','Efficient Maintenance Management','Staff search, filter and report in one place.')] %}<article><i class="bi bi-{{i}}"></i><h5>{{t}}</h5><p>{{d}}</p></article>{% endfor %}</div></section>
+<section id="how"><h2>How It Works</h2><ol class="cards three">{% for t,d in [('Register or Login','Students create an account or sign in.'),('Submit Your Complaint','Select the facility category and explain the issue.'),('Track Resolution','Monitor progress until it is resolved.')] %}<li><b>{{loop.index}}</b><h5>{{t}}</h5><p>{{d}}</p></li>{% endfor %}</ol></section>
+<section id="about" class="cta"><h2>Let's Make Your Campus Better Together</h2><p>Your feedback helps improve university facilities for everyone.</p><a class="btn1" href="/signup">Get Started Today</a></section>
+<footer id="contact"><div>{{brand()}}<p>A campus complaint and maintenance system built for CSE-494.</p></div>
+<div><a href="#home">Home</a><a href="#features">Features</a><a href="/login">Student Portal</a><a href="/admin/login">Administrator Login</a></div><p>© 2026 CampusCare. Contact your campus administration office.</p></footer>
+{% endblock %}

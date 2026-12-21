@@ -1,0 +1,4 @@
+<div class="panel table-responsive">{% if rows %}<table class="table align-middle"><tr><th>Complaint ID</th>{% if session.role=='admin' %}<th>Student</th>{% endif %}<th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Action</th></tr>
+{% for c in rows %}<tr><td>{{c.code}}</td>{% if session.role=='admin' %}<td>{{c.full_name}}<br><small>{{c.registration_no}}</small></td>{% endif %}<td>{{c.title}}</td><td>{{c.category}}</td><td>{{c.created_at[:10]}}</td><td><span class="st {{c.status|replace(' ','')}}">{{c.status}}</span></td>
+<td><a href="{{url_for('admin_detail' if session.role=='admin' else 'detail',cid=c.id)}}">View</a></td></tr>{% endfor %}</table>
+{% else %}<p class="empty"><i class="bi bi-inbox"></i> No complaints to show.</p>{% endif %}</div>

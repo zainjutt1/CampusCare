@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block page %}<h2>Profile</h2><div class="panel narrow"><dl>{% for l,k in [('Full Name','full_name'),('Registration Number','registration_no'),('Email','email'),('Department','department'),('Joined','created_at')] %}<dt>{{l}}</dt><dd>{{s[k]}}</dd>{% endfor %}</dl></div>{% endblock %}

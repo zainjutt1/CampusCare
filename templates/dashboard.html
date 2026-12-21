@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block page %}{% set admin=session.role=='admin' %}
+<h2>{{ 'Welcome, Administrator' if admin else 'Welcome back, '~session.name }}</h2>
+<p>{% if admin %}{{today}}. Campus complaints at a glance.{% else %}Here is how your complaints are doing. <a class="btn1" href="{{url_for('submit')}}">Submit Complaint</a>{% endif %}</p>
+<div class="cards">{% for k in ['Total','Pending','In Progress','Resolved'] %}<article class="stat {{k|replace(' ','')}}"><i class="bi bi-{{['collection','hourglass-split','tools','check-circle'][loop.index0]}}"></i><b>{{stats[k]}}</b>{{k}}</article>{% endfor %}</div>
+{% if admin %}<p>{{rate}}% resolved, {{students}} registered students, {{stats['Rejected']}} rejected. <a class="btn2" href="{{url_for('export')}}">Download CSV</a></p>
+<div class="cards three">{% for title,type,data in charts %}<div class="panel"><h5>{{title}}</h5><canvas data-type="{{type}}" data-rows='{{data|tojson}}'></canvas></div>{% endfor %}</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>Chart.defaults.color='#8290ab';Chart.defaults.borderColor='#8290ab33';document.querySelectorAll('canvas').forEach(c=>{const r=JSON.parse(c.dataset.rows),bar=c.dataset.type==='bar';new Chart(c,{type:c.dataset.type,data:{labels:r.map(x=>x[0]),datasets:[{label:'Complaints',data:r.map(x=>x[1]),backgroundColor:bar?'#2563EB':r.map((x,i)=>({Pending:'#F59E0B','In Progress':'#2563EB',Resolved:'#16A34A',Rejected:'#DC2626'})[x[0]]||['#818CF8','#2563EB','#06B6D4','#16A34A','#F59E0B','#DC2626','#64748B'][i%7])}]},options:{plugins:{legend:{display:!bar,position:'bottom'}}}})})</script>{% endif %}
+<h4>Recent complaints</h4>{% include "table.html" %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<div class="auth"><form method="post" class="panel">{{brand()}}
+<h3>{{ {'signup':'Create your account','login':'Student login','admin':'Administrator login'}[mode] }}</h3>{{notes()}}{{csrf()}}
+{% set fields = {'signup':[('full_name','Full Name','text'),('registration_no','Student Registration Number','text'),('email','Email Address','email'),('department','Department','text'),('password','Password (8+ characters)','password'),('confirm','Confirm Password','password')],'login':[('registration_no','Registration Number','text'),('password','Password','password')],'admin':[('username','Username','text'),('password','Password','password')]} %}
+{% for n,l,t in fields[mode] %}<label>{{l}} *<input class="form-control" name="{{n}}" type="{{t}}" value="{{ request.form.get(n,'') if t!='password' }}" required></label>{% endfor %}
+<button class="btn1">{{ 'Create account' if mode=='signup' else 'Log in' }}</button>
+{% if mode=='login' %}<p>New here? <a href="/signup">Sign up</a></p>{% elif mode=='signup' %}<p>Have an account? <a href="/login">Log in</a></p>{% endif %}</form></div>{% endblock %}

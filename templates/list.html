@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block page %}<h2>{{ 'Manage Complaints' if session.role=='admin' else 'My Complaints' }}</h2>
+<form class="filters"><input class="form-control" name="q" placeholder="Search ID, title, name or registration no." value="{{request.args.get('q','')}}">
+{% for n,opts in ([('category',CATEGORIES)] if session.role=='admin' else [])+[('status',STATUSES)] %}<select class="form-select" name="{{n}}"><option value="">Any {{n}}</option>{% for o in opts %}<option {{'selected' if request.args.get(n)==o}}>{{o}}</option>{% endfor %}</select>{% endfor %}<button class="btn1">Search</button></form>
+{% include "table.html" %}{% endblock %}

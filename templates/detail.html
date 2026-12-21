@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block page %}<h2>{{c.code}}: {{c.title}}</h2><div class="panel"><span class="st {{c.status|replace(' ','')}}">{{c.status}}</span>
+<dl>{% for l,v in [('Student',c.full_name),('Registration Number',c.registration_no),('Department',c.department),('Category',c.category),('Location',c.location),('Submitted',c.created_at),('Description',c.description),('Administrator Response',c.admin_response or 'No response yet.')] %}<dt>{{l}}</dt><dd>{{v}}</dd>{% endfor %}</dl></div>
+{% if session.role=='admin' %}<form method="post" class="panel">{{csrf()}}<label>Status<select class="form-select" name="status">{% for s in STATUSES %}<option {{'selected' if s==c.status}}>{{s}}</option>{% endfor %}</select></label>
+<label>Administrator response<textarea class="form-control" name="response">{{c.admin_response or ''}}</textarea></label><button class="btn1">Save changes</button></form>
+<form method="post" action="{{url_for('delete',cid=c.id)}}" onsubmit="return confirm('Delete this complaint permanently?')">{{csrf()}}<button class="btn btn-outline-danger">Delete complaint</button></form>{% endif %}{% endblock %}

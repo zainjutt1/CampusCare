@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block page %}<h2>Submit Complaint</h2><form method="post" class="panel narrow">{{csrf()}}
+<label>Title *<input class="form-control" name="title" maxlength="120" placeholder="Projector not turning on" value="{{request.form.get('title','')}}" required></label>
+{% for n,l,opts in [('category','Category',CATEGORIES),('location','Building / Location',LOCATIONS)] %}<label>{{l}} *<select class="form-select" name="{{n}}" required><option value="">Choose one</option>{% for o in opts %}<option {{'selected' if request.form.get(n)==o}}>{{o}}</option>{% endfor %}</select></label>{% endfor %}
+<label>Description *<textarea class="form-control" name="description" rows="5" placeholder="Room number, what happened, since when" required>{{request.form.get('description','')}}</textarea></label>
+<button class="btn1">Submit complaint</button></form>{% endblock %}
